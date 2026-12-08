@@ -1,0 +1,573 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&display=swap');
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #080808;
+    color: #FFFFFF;
+    font-family: 'Exo 2', sans-serif;
+}
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    min-height: 100px;
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #080808;
+}
+
+.logo {
+    width: 250px;
+    height: auto;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+.menu a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #A78BFA;
+}
+
+.menu-mobile {
+    display: none;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    width: 96%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    padding: 60px 6%;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.85) 0%,
+            rgba(0, 0, 0, 0.45) 40%,
+            transparent 75%
+        ),
+        url('hero.png');
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+
+    clip-path: polygon(
+        0 5%,
+        100% 0,
+        100% 95%,
+        0 100%
+    );
+}
+
+/* BORDA SUPERIOR */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(5% + 3px);
+    background-color: #6C45AF;
+
+    clip-path: polygon(
+        0 calc(100% - 8px),
+        100% 0,
+        100% 8px,
+        0 100%
+    );
+}
+
+/* BORDA INFERIOR */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: calc(5% + 5px);
+    background-color: #7C3AED;
+
+    clip-path: polygon(
+        0 calc(100% - 5px),
+        100% 0,
+        100% 5px,
+        0 100%
+    );
+}
+
+/* FAIXAS ESPORTIVAS */
+
+.racing-lines {
+    position: relative;
+    width: 300px;
+    height: 45px;
+    margin: -35px auto 0;
+    z-index: 10;
+    transform: rotate(-3deg);
+}
+
+.racing-lines span {
+    display: block;
+    position: absolute;
+    height: 7px;
+    background: #FFFFFF;
+    transform: skewX(-25deg);
+}
+
+.racing-lines span:nth-child(1) {
+    width: 100px;
+    top: 0;
+    left: 95px;
+}
+
+.racing-lines span:nth-child(2) {
+    width: 300px;
+    top: 18px;
+    left: 0;
+}
+
+.racing-lines span:nth-child(3) {
+    width: 150px;
+    top: 36px;
+    left: 150px;
+}
+
+/* CONTEÚDO DA HERO */
+
+.hero-content {
+    max-width: 650px;
+    transform: translateY(-200px);
+}
+
+/* TÍTULO PRINCIPAL */
+
+.hero h1 {
+    font-size: clamp(40px, 4.5vw, 76px);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.05;
+    margin-bottom: 25px;
+
+    background: linear-gradient(
+        180deg,
+        #FFFFFF,
+        #A0A0A0
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* EFEITO METÁLICO */
+
+.hero h1 span {
+    background: linear-gradient(
+        180deg,
+        #FFFFFF 30%,
+        #A5A5A5 65%,
+        #EEEEEE 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    font-weight: 900;
+
+    filter: drop-shadow(
+        0 0 8px rgba(255, 255, 255, 0.5)
+    );
+}
+
+/* PARÁGRAFO */
+
+.hero p {
+    position: absolute;
+    bottom: 15%;
+    left: 3%;
+    max-width: 220px;
+    padding-left: 15px;
+    border-left: 2px solid #FFFFFF;
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ESCONDE OS TEXTOS MOBILE NO DESKTOP */
+
+.hero .titulo-mobile,
+.hero .texto-mobile {
+    display: none;
+}
+
+/* ================================= */
+/* RESPONSIVIDADE - 1600PX           */
+/* ================================= */
+
+@media (max-width: 1600px) {
+
+    .hero {
+        padding-left: 3%;
+    }
+
+    .hero-content {
+        transform: translateY(-80px);
+        max-width: 480px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+}
+
+/* ================================= */
+/* RESPONSIVIDADE - 1200PX           */
+/* ================================= */
+
+@media (max-width: 1200px) {
+
+    .hero-content {
+        max-width: 350px;
+        transform: translateY(-40px);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 17px;
+        max-width: 320px;
+    }
+}
+
+/* ================================= */
+/* RESPONSIVIDADE - 1024PX           */
+/* ================================= */
+
+@media (max-width: 1024px) {
+
+    .logo {
+        width: 200px;
+    }
+
+    .menu {
+        gap: 25px;
+    }
+
+    .menu a {
+        font-size: 16px;
+    }
+
+    .hero {
+        background-position: center top;
+        align-items: center;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .hero-content {
+        max-width: 480px;
+        transform: translateY(-60px);
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        line-height: 1.1;
+    }
+
+    .hero h1 span {
+        display: block;
+        margin-left: 100px;
+    }
+
+    .hero p {
+        font-size: 19px;
+        max-width: 280px;
+    }
+}
+
+/* ================================= */
+/* RESPONSIVIDADE - MOBILE 768PX     */
+/* ================================= */
+
+@media (max-width: 768px) {
+
+    /* HEADER */
+
+    .header {
+        height: 75px;
+        min-height: 75px;
+        padding: 10px 5%;
+        position: relative;
+        z-index: 10;
+    }
+
+    .logo {
+        width: 170px;
+        height: auto;
+    }
+
+    .menu {
+        display: none;
+    }
+
+    /* MENU HAMBÚRGUER */
+
+    .menu-mobile {
+        display: block;
+    }
+
+    .menu-mobile summary {
+        font-size: 30px;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .menu-mobile summary::-webkit-details-marker {
+        display: none;
+    }
+
+   .menu-mobile nav {
+    position: absolute;
+    top: 85%;
+    right: 5%;
+    left: auto;
+
+    width: 180px;
+    background-color: #101010;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    border: 1px solid #333;
+    border-radius: 8px;
+
+    z-index: 20;
+}
+    .menu-mobile a {
+        color: #FFFFFF;
+        text-decoration: none;
+        font-size: 17px;
+    }
+
+    .menu-mobile a:hover {
+        color: #A78BFA;
+    }
+
+    /* TROCA DOS TEXTOS */
+
+    .hero .titulo-desktop,
+    .hero .texto-desktop {
+        display: none;
+    }
+
+    .hero .titulo-mobile,
+    .hero .texto-mobile {
+        display: block;
+    }
+
+    /* HERO MOBILE */
+
+    .hero {
+       width: 96%;
+margin: 0 auto;
+        height: auto;
+        min-height: clamp(450px, 95vw, 680px);
+        aspect-ratio: auto;
+
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+
+    padding: 65px 5% 0;
+
+        background-image:
+            linear-gradient(
+                180deg,
+                #080808 0%,
+                rgba(0, 0, 0, 0.85) 25%,
+                transparent 65%
+            ),
+            url('hero.png');
+
+      
+background-size: auto 85%;
+       background-position: 72% bottom;
+        background-repeat: no-repeat;
+    }
+
+    /* CONTEÚDO MOBILE */
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+        text-align: center;
+    }
+
+    /* NOVO TÍTULO MOBILE */
+
+    .hero .titulo-mobile {
+        font-size: clamp(28px, 5vw, 40px);
+        font-weight: 600;
+        font-style: italic;
+        line-height: 1.1;
+        max-width: 100%;
+        margin: 0;
+
+        background: linear-gradient(
+            180deg,
+            #FFFFFF,
+            #C0C0C0
+        );
+
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    .hero .titulo-mobile span {
+    display: inline;
+    margin-left: 0;
+    font-weight: 700;
+
+    background: linear-gradient(
+        180deg,
+        #FFFFFF 20%,
+        #888888 60%,
+        #EEEEEE 100%
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3));
+}
+
+    /* PEQUENA FAIXA ROXA ABAIXO DO TÍTULO */
+
+    .titulo-mobile::after {
+        content: "";
+        display: block;
+        width: 55px;
+        height: 3px;
+        background-color: #7C3AED;
+        margin: 15px auto;
+        transform: skewX(-25deg);
+    }
+
+    /* NOVO PARÁGRAFO MOBILE */
+
+    .hero .texto-mobile {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+
+        font-size: clamp(12px, 2.2vw, 16px);
+        font-style: italic;
+        line-height: 1.5;
+        text-align: center;
+
+        border: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* ESCONDE AS FAIXAS BRANCAS NO MOBILE */
+
+    .racing-lines {
+        display: none;
+    }
+}
+
+/* ================================= */
+/* RESPONSIVIDADE - 425PX            */
+/* ================================= */
+
+@media (max-width: 425px) {
+
+    .logo {
+        width: 150px;
+    }
+
+  .hero {
+    min-height: 440px;
+    padding-top: 20px;
+}
+
+    .hero .titulo-mobile {
+        font-size: 28px;
+    }
+
+    .hero .texto-mobile {
+        font-size: 13px;
+    }
+
+    .titulo-mobile::after {
+        width: 45px;
+        margin: 12px auto;
+    }
+}
+
+/* ================================= */
+/* RESPONSIVIDADE - 375PX            */
+/* ================================= */
+
+@media (max-width: 375px) {
+
+    .logo {
+        width: 145px;
+    }
+
+    .hero {
+        min-height: 440px;
+        padding-top: 40px;
+    }
+
+    .hero .titulo-mobile {
+        font-size: 25px;
+    }
+
+    .hero .texto-mobile {
+        font-size: 12px;
+    }
+}
