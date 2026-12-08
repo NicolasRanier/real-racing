@@ -1411,21 +1411,30 @@ margin: 0 auto;
 .depoimentos-container {
     display: flex;
     gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.depoimentos-container::-webkit-scrollbar {
+    display: none;
 }
 
 .depoimento {
-    flex: 1;
+    flex: 0 0 calc((100% - 40px) / 3);
     min-width: 0;
     background: linear-gradient(145deg, #191919, #101010);
     border-bottom: 3px solid #7C3AED;
     padding: 25px;
     box-sizing: border-box;
+    scroll-snap-align: start;
 }
 
 .estrelas {
     color: #A78BFA;
     font-size: 20px;
     letter-spacing: 3px;
+    white-space: nowrap;
 }
 
 .depoimento p {
@@ -1443,10 +1452,23 @@ margin: 0 auto;
 }
 
 .depoimentos-instrucao {
-    display: none;
+    display: block;
+    text-align: center;
+    color: #888888;
+    font-size: 12px;
+    margin-top: 20px;
 }
 
-/* RESPONSIVIDADE */
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    .depoimento {
+        flex: 0 0 calc((100% - 20px) / 2);
+    }
+}
+
+/* CELULAR */
 
 @media (max-width: 768px) {
 
@@ -1456,35 +1478,14 @@ margin: 0 auto;
     }
 
     .depoimentos-container {
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
         gap: 15px;
-    }
-
-    .depoimentos-container::-webkit-scrollbar {
-        display: none;
     }
 
     .depoimento {
         flex: 0 0 100%;
-        scroll-snap-align: start;
         padding: 25px;
     }
-
-    .depoimento p {
-        font-size: 15px;
-    }
-
-    .depoimentos-instrucao {
-        display: block;
-        text-align: center;
-        color: #888888;
-        font-size: 12px;
-        margin-top: 20px;
-    }
 }
-
 /* SEÇÃO AGENDAMENTO */
 
 .agendamento {
@@ -1839,3 +1840,5 @@ margin: 0 auto;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
 }
+
+
