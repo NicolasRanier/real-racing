@@ -573,17 +573,19 @@ margin: 0 auto;
 /* SEÇÃO DE SERVIÇOS                 */
 /* ================================= */
 
+
+
 .servicos {
     width: 92%;
     max-width: 1600px;
-    margin: 100px auto;
+    margin: 40px auto;
 }
 
 /* TÍTULO DA SEÇÃO */
 
 .servicos-titulo {
     text-align: center;
-    margin: 80px 0 60px;
+    margin: 0 0 35px;
 }
 
 .servicos-titulo span {
@@ -833,23 +835,54 @@ margin: 0 auto;
 
 /* CATÁLOGO EXPANSÍVEL */
 
+/* CATÁLOGO EXPANSÍVEL */
+
 .catalogo-servicos {
-    padding: 40px 20px;
-    margin-top: 30px;
-    text-align: center;
-    background: #111111;
+    width: 100%;
+    padding: 0;
+    margin-top: 60px;
+    background: transparent;
 }
 
-.catalogo-servicos h3 {
-    font-size: 26px;
-    margin-bottom: 20px;
+/* TÍTULO DOS SERVIÇOS ESPECIALIZADOS */
+
+.catalogo-servicos .servicos-titulo {
+    margin: 60px 0;
 }
 
-.catalogo-servicos p {
-    color: #BBBBBB;
-    line-height: 1.6;
+/* ANIMAÇÃO AO ABRIR */
+
+.mais-servicos[open] .catalogo-servicos {
+    animation: abrirServicos 0.5s ease;
 }
 
+@keyframes abrirServicos {
+
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* RESPONSIVIDADE DO CATÁLOGO */
+
+@media (max-width: 768px) {
+
+    .catalogo-servicos {
+        margin-top: 35px;
+    }
+
+    .catalogo-servicos .servicos-titulo {
+        margin: 35px 0;
+    }
+
+}
 /* ================================= */
 /* RESPONSIVIDADE - TABLET           */
 /* ================================= */
@@ -876,14 +909,15 @@ margin: 0 auto;
 
 @media (max-width: 768px) {
 
+    @media (max-width: 768px) {
     .servicos {
-        width: 92%;
-        margin: 60px auto;
+        margin: 30px auto;
     }
 
     .servicos-titulo {
-        margin: 60px 0 35px;
+        margin: 0 0 25px;
     }
+}
 
     .servicos-titulo span {
         font-size: 10px;
@@ -961,4 +995,74 @@ margin: 0 auto;
         font-size: 13px;
     }
 
+}
+
+.mais-servicos summary {
+    background: #171717;
+    border: 1px solid #444;
+    border-left: 4px solid #7C3AED;
+
+    padding: 16px 35px;
+
+    font-size: 15px;
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: 1px;
+
+    transform: skewX(-8deg);
+    transition: 0.3s ease;
+}
+
+.mais-servicos summary span {
+    transform: skewX(8deg);
+}
+
+.mais-servicos summary:hover {
+    background: #252525;
+    border-color: #7C3AED;
+}
+
+.mais-servicos summary::after {
+    content: "⌄";
+    color: #A78BFA;
+}
+
+.mais-servicos summary::after {
+    content: "+";
+    font-size: 24px;
+    font-weight: 400;
+    color: #A78BFA;
+    transform: skewX(8deg);
+}
+
+.mais-servicos[open] summary::after {
+    content: "−";
+    transform: skewX(8deg);
+}
+
+.servico-imagem img[src="tradicional.jpg"] {
+    object-position: center 25%;
+}
+
+.servico-imagem img[src="zerokm.jpg"] {
+    object-fit: cover;
+    object-position: center;
+    transform: scale(0.9);
+}
+
+.servico-imagem img[src="master.jpg"] {
+    object-fit: cover;
+    object-position: center;
+    transform: scale(0.75);
+}
+
+@media (min-width: 769px) {
+    .hero-content h1 {
+        transform: none;
+    }
+
+    .hero-content h1 span {
+        display: block;
+        margin-left: 100px;
+    }
 }
